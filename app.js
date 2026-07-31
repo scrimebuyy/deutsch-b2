@@ -135,6 +135,7 @@ const lessonDetail = document.getElementById('lessonDetail');
 const progressText = document.getElementById('progressText');
 const progressFill = document.getElementById('progressFill');
 const levelPathBadge = document.getElementById('levelPathBadge');
+const pathCaption = document.getElementById('pathCaption');
 const levelTiles = [...document.querySelectorAll('.level-tile')];
 const resetProgressButton = document.getElementById('resetProgress');
 const flashWord = document.getElementById('flashWord');
@@ -185,10 +186,16 @@ function saveProgress() {
 function renderLevelPath() {
   const completed = Object.values(progress).filter(Boolean).length;
   const nextLevelMap = ['A1', 'A2', 'B1', 'B2'];
-  const nextLevel = nextLevelMap[Math.min(completed, nextLevelMap.length - 1)];
+  const currentLevel = nextLevelMap[Math.min(completed, nextLevelMap.length - 1)];
+  const previousLevel = nextLevelMap[Math.max(0, completed - 1)];
+
   levelPathBadge.textContent = completed === 0
     ? 'A1 → A2'
-    : `${nextLevelMap[Math.max(0, completed - 1)]} → ${nextLevel}`;
+    : `${previousLevel} → ${currentLevel}`;
+
+  pathCaption.textContent = completed === 0
+    ? 'Старт: A1 → A2 → B1 → B2'
+    : `Маршрут: ${nextLevelMap.join(' → ')}`;
 
   levelTiles.forEach((tile, index) => {
     tile.classList.toggle('done', index < completed);
