@@ -1,10 +1,10 @@
-const CACHE_NAME = 'deutsch-a1-b2-v6';
+const CACHE_NAME = 'deutsch-a1-b2-v7';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
-  './manifest.json',
+  './styles.css?v=20260731',
+  './app.js?v=20260731',
+  './manifest.json?v=20260731',
   './icon.svg',
   './apple-touch-icon.png',
   './icon-192.png',
@@ -24,6 +24,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
