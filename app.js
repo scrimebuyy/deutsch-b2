@@ -212,15 +212,51 @@ function renderLessons() {
   renderLessonDetail(currentLessonIndex);
 }
 
+function navigateToLearningStep(step) {
+  if (step === 'vocab') {
+    setActiveScreen('dictionary');
+    flashCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  if (step === 'voice') {
+    setActiveScreen('dictionary');
+    voiceWordList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  if (step === 'video') {
+    setActiveScreen('dictionary');
+    videoList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  if (step === 'quiz') {
+    setActiveScreen('profile');
+    quizPrompt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function renderLessonDetail(index) {
   const lesson = lessons[index];
   lessonDetail.innerHTML = `
     <strong>${lesson.title}</strong>
     <p>${lesson.topic}</p>
+    <p>Пошаговый путь A1:</p>
     <ul>
       ${lesson.tasks.map((task) => `<li>${task}</li>`).join('')}
     </ul>
+    <div class="lesson-path">
+      <button data-step="vocab" class="secondary">1. Слова</button>
+      <button data-step="voice" class="secondary">2. Фразы</button>
+      <button data-step="video" class="secondary">3. Видео</button>
+      <button data-step="quiz" class="secondary">4. Quiz</button>
+    </div>
   `;
+
+  lessonDetail.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => navigateToLearningStep(button.dataset.step));
+  });
 }
 
 function renderFlashCard() {
