@@ -1,27 +1,27 @@
 const lessons = [
   {
-    title: 'A1 — приветствия и знакомство',
+    title: 'A1 — основы общения',
     topic: 'Уровень A1',
-    details: 'Приветствия, как представиться, спросить имя и возраст.',
-    tasks: ['Выучить 6 базовых фраз', 'Показать, как сказать своё имя', 'Составить 2 коротких приветствия']
+    details: 'Приветствия, повседневные фразы, числа, семья.',
+    tasks: ['Выучить 10 базовых фраз', 'Спросить имя и возраст', 'Составить 3 коротких диалога']
   },
   {
-    title: 'A1 — семья и повседневность',
-    topic: 'Уровень A1',
-    details: 'Семья, дом, простые слова о жизни и предметах.',
-    tasks: ['Назвать 5 членов семьи', 'Сказать, где ты живёшь', 'Спросить, как у тебя дела']
+    title: 'A2 — повседневные задачи',
+    topic: 'Уровень A2',
+    details: 'Покупки, транспорт, работа, базовые вопросы.',
+    tasks: ['Поймать 5 полезных выражений для покупок', 'Спросить время и маршрут', 'Сделать 2 коротких описания дня']
   },
   {
-    title: 'A1 — покупки и еда',
-    topic: 'Уровень A1',
-    details: 'Еда, напитки, базовые фразы в магазине и кафе.',
-    tasks: ['Выучить 8 слов про еду', 'Спросить цену', 'Попросить воду или кофе']
+    title: 'B1 — уверенное общение',
+    topic: 'Уровень B1',
+    details: 'Аргументы, мнения, описания, планирование.',
+    tasks: ['Высказать мнение о работе/учёбе', 'Сравнить два варианта', 'Написать 5-6 предложений о планах']
   },
   {
-    title: 'A1 — короткие диалоги',
-    topic: 'Уровень A1',
-    details: 'Базовый диалог: школа, работа, маршрут, время.',
-    tasks: ['Сказать, где ты учишься', 'Спросить время', 'Сделать 3 коротких диалога на A1']
+    title: 'B2 — академический и рабочий немецкий',
+    topic: 'Уровень B2',
+    details: 'Карьера, дискуссии, тексты, деловая коммуникация.',
+    tasks: ['Написать короткое резюме на немецком', 'Сделать аргументированное высказывание', 'Рассказать о проекте в 5 предложениях']
   }
 ];
 
@@ -180,6 +180,11 @@ function saveProgress() {
   localStorage.setItem(storageKey, JSON.stringify(progress));
 }
 
+function isLessonUnlocked(index) {
+  if (index === 0) return true;
+  return Boolean(progress[index - 1]);
+}
+
 function renderLessons() {
   const completedCount = Object.values(progress).filter(Boolean).length;
   progressText.textContent = `${completedCount} / ${lessons.length}`;
@@ -189,11 +194,14 @@ function renderLessons() {
 
   lessons.forEach((lesson, index) => {
     const item = document.createElement('article');
-    item.className = `lesson-item ${progress[index] ? 'completed' : ''}`;
+    const unlocked = isLessonUnlocked(index);
+    item.className = `lesson-item ${progress[index] ? 'completed' : ''} ${unlocked ? '' : 'locked'}`;
 
     const button = document.createElement('button');
     button.textContent = `${index + 1}. ${lesson.title}`;
+    button.disabled = !unlocked;
     button.addEventListener('click', () => {
+      if (!isLessonUnlocked(index)) return;
       currentLessonIndex = index;
       progress[index] = true;
       saveProgress();
@@ -209,6 +217,8 @@ function renderLessons() {
     lessonList.appendChild(item);
   });
 
+  const firstLockedIndex = lessons.findIndex((_, index) => !isLessonUnlocked(index));
+  currentLessonIndex = firstLockedIndex === -1 ? lessons.length - 1 : firstLockedIndex;
   renderLessonDetail(currentLessonIndex);
 }
 
