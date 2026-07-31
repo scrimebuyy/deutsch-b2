@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08111f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Deutsch A1→B2" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Deutsch A1 → B2</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="phone-shell">
+      <header class="hero">
+        <p class="eyebrow">Deutsch A1 → B2</p>
+        <h1>Учись немецкому на iPhone</h1>
+        <p class="subtitle">
+          Приложение-старт для постепенного продвижения по уровням: A1, A2, B1 и B2.
+        </p>
+
+        <div class="info-card">
+          <strong>Как открыть</strong>
+          <p>Через Safari на iPhone можно открыть по адресу: https://scrimebuyy.github.io/deutsch-b2/</p>
+          <p>Также можно использовать «Поделиться» → «На экран «Домой»».</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-head">
+            <span>Прогресс по курсу</span>
+            <strong id="progressText">0 / 4</strong>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="stack">
+        <section class="panel">
+          <div class="section-title-row">
+            <h2>План по уровням</h2>
+            <button id="resetProgress" class="ghost-btn">Сброс</button>
+          </div>
+          <div id="lessonList" class="lesson-list"></div>
+          <div id="lessonDetail" class="lesson-detail"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Дневник занятий</h2>
+          <textarea id="studyNote" class="study-note" placeholder="Напишите, что сегодня выучили на немецком..."></textarea>
+          <button id="saveNote">Сохранить запись</button>
+          <p id="noteStatus" class="note-status"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Словарная карточка</h2>
+          <div class="flash-card">
+            <span class="flash-label">Слово</span>
+            <h3 id="flashWord">Arbeitsmarkt</h3>
+            <p id="flashMeaning">Нажмите «Показать перевод».</p>
+          </div>
+          <div class="flash-actions">
+            <button id="showTranslation">Показать перевод</button>
+            <button id="nextWord" class="secondary">Следующее слово</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Голосовые слова</h2>
+          <div id="voiceWordList" class="voice-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Короткие видео</h2>
+          <div id="videoList" class="video-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Мини-quiz</h2>
+          <div class="quiz-card">
+            <p id="quizPrompt" class="quiz-prompt"></p>
+            <div id="quizOptions" class="quiz-options"></div>
+            <p id="quizFeedback" class="quiz-feedback"></p>
+            <button id="nextQuestion" class="secondary">Следующий вопрос</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

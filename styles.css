@@ -1,0 +1,240 @@
+:root {
+  --bg: #08111f;
+  --panel: #12233a;
+  --panel-soft: #1a2e49;
+  --accent: #54c4ff;
+  --accent-2: #8df0c4;
+  --text: #eaf2ff;
+  --muted: #9cb3d2;
+  --success: #65d69a;
+  --danger: #ff7f90;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(160deg, #050a13, #0c1930 60%, #10233d);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phone-shell {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+.hero,
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-2);
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.panel {
+  background: rgba(18, 35, 58, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-list,
+.flash-actions,
+.quiz-options,
+.voice-list,
+.video-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-detail {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(84, 196, 255, 0.12);
+  color: var(--text);
+}
+
+.lesson-detail ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+}
+
+.study-note {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0b1930;
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.note-status {
+  margin: 0.75rem 0 0;
+  color: var(--accent-2);
+}
+
+.lesson-item {
+  background: var(--panel-soft);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid transparent;
+}
+
+.lesson-item.completed {
+  border-color: var(--success);
+}
+
+.lesson-item button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+}
+
+.lesson-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
+.info-card,
+.progress-card {
+  background: rgba(8, 17, 31, 0.8);
+  padding: 12px;
+  border-radius: 18px;
+}
+
+.info-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #1a2d47;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progressFill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.25s ease;
+}
+
+.flash-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #17304f, #0f1e35);
+  min-height: 150px;
+}
+
+.flash-label {
+  color: var(--accent-2);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.voice-card,
+.video-card {
+  background: var(--panel-soft);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.voice-card p {
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--accent);
+  color: #05223a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary,
+.ghost-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.quiz-options button.correct {
+  background: var(--success);
+  color: #022414;
+}
+
+.quiz-options button.wrong {
+  background: var(--danger);
+  color: #3b0911;
+}
+
+.quiz-feedback {
+  min-height: 1.5rem;
+  color: var(--accent-2);
+}
