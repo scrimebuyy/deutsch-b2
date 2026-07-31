@@ -1,132 +1,132 @@
 const lessons = [
   {
-    title: 'A1 — основы общения',
+    title: 'A1 — приветствия и знакомство',
     topic: 'Уровень A1',
-    details: 'Приветствия, повседневные фразы, числа, семья.',
-    tasks: ['Выучить 10 базовых фраз', 'Спросить имя и возраст', 'Составить 3 коротких диалога']
+    details: 'Приветствия, как представиться, спросить имя и возраст.',
+    tasks: ['Выучить 6 базовых фраз', 'Показать, как сказать своё имя', 'Составить 2 коротких приветствия']
   },
   {
-    title: 'A2 — повседневные задачи',
-    topic: 'Уровень A2',
-    details: 'Покупки, транспорт, работа, базовые вопросы.',
-    tasks: ['Поймать 5 полезных выражений для покупок', 'Спросить время и маршрут', 'Сделать 2 коротких описания дня']
+    title: 'A1 — семья и повседневность',
+    topic: 'Уровень A1',
+    details: 'Семья, дом, простые слова о жизни и предметах.',
+    tasks: ['Назвать 5 членов семьи', 'Сказать, где ты живёшь', 'Спросить, как у тебя дела']
   },
   {
-    title: 'B1 — уверенное общение',
-    topic: 'Уровень B1',
-    details: 'Аргументы, мнения, описания, планирование.',
-    tasks: ['Высказать мнение о работе/учёбе', 'Сравнить два варианта', 'Написать 5-6 предложений о планах']
+    title: 'A1 — покупки и еда',
+    topic: 'Уровень A1',
+    details: 'Еда, напитки, базовые фразы в магазине и кафе.',
+    tasks: ['Выучить 8 слов про еду', 'Спросить цену', 'Попросить воду или кофе']
   },
   {
-    title: 'B2 — академический и рабочий немецкий',
-    topic: 'Уровень B2',
-    details: 'Карьера, дискуссии, тексты, деловая коммуникация.',
-    tasks: ['Написать короткое резюме на немецком', 'Сделать аргументированное высказывание', 'Рассказать о проекте в 5 предложениях']
+    title: 'A1 — короткие диалоги',
+    topic: 'Уровень A1',
+    details: 'Базовый диалог: школа, работа, маршрут, время.',
+    tasks: ['Сказать, где ты учишься', 'Спросить время', 'Сделать 3 коротких диалога на A1']
   }
 ];
 
 const vocabulary = [
   {
-    word: 'Arbeitsmarkt',
-    meaning: 'рынок труда',
-    emoji: '🏢',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80',
-    description: 'работа, офис, поиск вакансий'
+    word: 'Hallo',
+    meaning: 'привет',
+    emoji: '👋',
+    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+    description: 'простое приветствие'
   },
   {
-    word: 'Qualifikation',
-    meaning: 'квалификация',
-    emoji: '🧠',
-    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80',
-    description: 'образование и профессиональные навыки'
+    word: 'Familie',
+    meaning: 'семья',
+    emoji: '👨‍👩‍👧',
+    image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80',
+    description: 'родные и близкие люди'
   },
   {
-    word: 'nachhaltig',
-    meaning: 'устойчивый',
-    emoji: '🌱',
-    image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80',
-    description: 'экология и долгосрочная забота'
+    word: 'Wasser',
+    meaning: 'вода',
+    emoji: '💧',
+    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+    description: 'вода для питья'
   },
   {
-    word: 'Prävention',
-    meaning: 'профилактика',
-    emoji: '🩺',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80',
-    description: 'забота о здоровье и предупреждение'
+    word: 'Schule',
+    meaning: 'школа',
+    emoji: '🏫',
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80',
+    description: 'место, где учатся'
   },
   {
-    word: 'Sehenswürdigkeit',
-    meaning: 'достопримечательность',
-    emoji: '🗼',
-    image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80',
-    description: 'памятные места и путешествия'
+    word: 'Kuchen',
+    meaning: 'пирог',
+    emoji: '🍰',
+    image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=600&q=80',
+    description: 'вкусный десерт'
   },
   {
-    word: 'Argumentation',
-    meaning: 'аргументация',
-    emoji: '💬',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
-    description: 'суждения, мнения и обсуждение'
+    word: 'Haus',
+    meaning: 'дом',
+    emoji: '🏠',
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80',
+    description: 'место, где живут'
   }
 ];
 
 const voiceWords = [
-  { word: 'Arbeitsmarkt', phrase: 'Der Arbeitsmarkt ist heute sehr aktiv.' },
-  { word: 'Qualifikation', phrase: 'Ihre Qualifikation ist sehr wichtig.' },
-  { word: 'nachhaltig', phrase: 'Das ist eine nachhaltige Lösung.' },
-  { word: 'Prävention', phrase: 'Prävention hilft, Probleme zu vermeiden.' }
+  { word: 'Hallo', phrase: 'Hallo, wie geht es dir?' },
+  { word: 'Familie', phrase: 'Meine Familie ist klein.' },
+  { word: 'Wasser', phrase: 'Ich trinke gern Wasser.' },
+  { word: 'Schule', phrase: 'Ich gehe heute in die Schule.' }
 ];
 
 const shortVideos = [
   {
-    title: 'Грамматика: условные предложения',
+    title: 'A1: приветствия и основы',
     source: 'https://www.w3schools.com/html/mov_bbb.mp4'
   },
   {
-    title: 'Повторение слов: A1 → A2',
+    title: 'A1: слова о семье и доме',
     source: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
   },
   {
-    title: 'Пауза и произношение',
+    title: 'A1: произношение и короткие фразы',
     source: 'https://www.w3schools.com/html/movie.mp4'
   }
 ];
 
 const miniLessonVideos = [
   {
-    title: 'Урок 1: 5 полезных фраз',
+    title: 'Урок 1: приветствие и имя',
     source: 'https://www.w3schools.com/html/mov_bbb.mp4'
   },
   {
-    title: 'Урок 2: как спрашивать время',
+    title: 'Урок 2: как спросить время',
     source: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
   },
   {
-    title: 'Урок 3: произношение и паузы',
+    title: 'Урок 3: слова для дома и школы',
     source: 'https://www.w3schools.com/html/movie.mp4'
   }
 ];
 
 const quizQuestions = [
   {
-    prompt: 'Выберите правильный вариант: „Wenn ich mehr Zeit hätte, ___ ich öfter Deutsch lernen.“',
-    options: ['würde', 'werde', 'bin', 'habe'],
-    correct: 'würde'
+    prompt: 'Как по-немецки сказать: „Привет“?',
+    options: ['Hallo', 'Tschüss', 'Danke', 'Bitte'],
+    correct: 'Hallo'
   },
   {
-    prompt: 'Какое слово подходит к смыслу: „обоснование“?',
-    options: ['Begründung', 'Störung', 'Vertrag', 'Kunde'],
-    correct: 'Begründung'
+    prompt: 'Какое слово означает „семья“?',
+    options: ['Familie', 'Haus', 'Schule', 'Wasser'],
+    correct: 'Familie'
   },
   {
-    prompt: 'Как правильно сказать: „Я уже просмотрел этот документ“?',
-    options: ['Ich habe das Dokument schon angesehen.', 'Ich bin das Dokument schon angesehen.', 'Ich habe das Dokument schon gesehen wird.', 'Ich werde das Dokument ansehen.'],
-    correct: 'Ich habe das Dokument schon angesehen.'
+    prompt: 'Как сказать: „Я пью воду“?',
+    options: ['Ich trinke Wasser.', 'Ich gehe Schule.', 'Ich bin Haus.', 'Ich habe Kuchen.'],
+    correct: 'Ich trinke Wasser.'
   },
   {
-    prompt: 'Выберите форму, которая выражает условие в сложноподчинённом предложении:',
-    options: ['Wenn ich mehr Geld hätte, würde ich reisen.', 'Wenn ich mehr Geld habe, reisen ich.', 'Wenn ich mehr Geld hatte, werde ich reisen.', 'Wenn ich mehr Geld hätte, reise ich.'],
-    correct: 'Wenn ich mehr Geld hätte, würde ich reisen.'
+    prompt: 'Какое слово означает „школа“?',
+    options: ['Schule', 'Wasser', 'Familie', 'Hallo'],
+    correct: 'Schule'
   }
 ];
 
