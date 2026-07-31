@@ -1,13 +1,15 @@
 :root {
-  --bg: #08111f;
-  --panel: #12233a;
-  --panel-soft: #1a2e49;
-  --accent: #54c4ff;
-  --accent-2: #8df0c4;
-  --text: #eaf2ff;
-  --muted: #9cb3d2;
-  --success: #65d69a;
-  --danger: #ff7f90;
+  --bg: #f7f7f7;
+  --panel: #ffffff;
+  --panel-soft: #f4f7ff;
+  --accent: #58cc02;
+  --accent-2: #1cb0f6;
+  --accent-3: #ffc800;
+  --text: #1f2a44;
+  --muted: #5e6b85;
+  --success: #58cc02;
+  --danger: #ff4d6d;
+  --shadow: 0 10px 30px rgba(31, 42, 68, 0.12);
 }
 
 * {
@@ -17,7 +19,7 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(160deg, #050a13, #0c1930 60%, #10233d);
+  background: linear-gradient(180deg, #e8f8ff 0%, #f7f7f7 32%, #f4f7ff 100%);
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
 }
@@ -30,10 +32,27 @@ body {
   padding-bottom: calc(16px + env(safe-area-inset-bottom));
 }
 
+.screen {
+  display: none;
+  gap: 12px;
+}
+
+.screen.active {
+  display: grid;
+}
+
 .hero,
 .stack {
   display: grid;
   gap: 12px;
+}
+
+.screen-header {
+  padding: 2px 0 4px;
+}
+
+.screen-header h2 {
+  margin-bottom: 0;
 }
 
 .eyebrow {
@@ -62,11 +81,11 @@ h1 {
 }
 
 .panel {
-  background: rgba(18, 35, 58, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  background: var(--panel);
+  border: 1px solid rgba(31, 42, 68, 0.07);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow);
 }
 
 .section-title-row {
@@ -80,9 +99,16 @@ h1 {
 .flash-actions,
 .quiz-options,
 .voice-list,
-.video-list {
+.video-list,
+.mini-lesson-list {
   display: grid;
   gap: 10px;
+}
+
+.voice-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .lesson-detail {
@@ -115,10 +141,11 @@ h1 {
 }
 
 .lesson-item {
-  background: var(--panel-soft);
-  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #f4f7ff);
+  border-radius: 16px;
   padding: 12px;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 18px rgba(31, 42, 68, 0.07);
 }
 
 .lesson-item.completed {
@@ -134,6 +161,7 @@ h1 {
   cursor: pointer;
   font-size: 1rem;
   padding: 0;
+  font-weight: 700;
 }
 
 .lesson-item small {
@@ -142,11 +170,107 @@ h1 {
   margin-top: 0.45rem;
 }
 
+.duo-banner,
 .info-card,
 .progress-card {
-  background: rgba(8, 17, 31, 0.8);
-  padding: 12px;
+  background: linear-gradient(180deg, #ffffff, #f4f7ff);
+  padding: 14px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.top-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lives-box,
+.ring-box {
+  background: linear-gradient(180deg, #fff, #f4f7ff);
   border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.lives-box span,
+.ring-score {
+  font-weight: 800;
+}
+
+.ring-box {
+  display: grid;
+  place-items: center;
+}
+
+.ring-score {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--accent) 0 75%, #dbe9f8 75% 100%);
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.level-map {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.level-tile {
+  padding: 12px 8px;
+  border-radius: 16px;
+  text-align: center;
+  font-weight: 800;
+  background: #eef6ff;
+  color: var(--muted);
+  border: 1px solid rgba(28, 176, 246, 0.15);
+}
+
+.level-tile.done {
+  background: #dff8c6;
+  color: #2a5a00;
+}
+
+.level-tile.current {
+  background: var(--accent);
+  color: #0d2d00;
+}
+
+.duo-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.duo-banner strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.duo-badge,
+.duo-streak {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.duo-badge {
+  background: #dff8c6;
+  color: #2a5a00;
+}
+
+.duo-streak {
+  background: #fff1b2;
+  color: #6b4f00;
 }
 
 .info-card p {
@@ -176,10 +300,11 @@ h1 {
 }
 
 .flash-card {
-  padding: 16px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #17304f, #0f1e35);
-  min-height: 150px;
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff, #dff8ff);
+  min-height: 160px;
+  border: 2px solid rgba(28, 176, 246, 0.18);
 }
 
 .flash-label {
@@ -189,11 +314,12 @@ h1 {
 }
 
 .voice-card,
-.video-card {
-  background: var(--panel-soft);
-  border-radius: 14px;
+.video-card,
+.mini-lesson-card {
+  background: linear-gradient(180deg, #ffffff, #f4f7ff);
+  border-radius: 16px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(31, 42, 68, 0.08);
 }
 
 .voice-card p {
@@ -201,7 +327,8 @@ h1 {
   margin-bottom: 0.8rem;
 }
 
-.video-card video {
+.video-card video,
+.mini-lesson-card video {
   width: 100%;
   border-radius: 12px;
   background: #000;
@@ -209,19 +336,21 @@ h1 {
 
 button {
   border: none;
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
-  background: var(--accent);
-  color: #05223a;
-  font-weight: 700;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(180deg, #7bde3b, #58cc02);
+  color: #0d2d00;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 6px 14px rgba(88, 204, 2, 0.28);
 }
 
 button.secondary,
 .ghost-btn {
-  background: transparent;
+  background: #eef6ff;
   color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(28, 176, 246, 0.15);
+  box-shadow: none;
 }
 
 .quiz-options button.correct {
@@ -237,4 +366,27 @@ button.secondary,
 .quiz-feedback {
   min-height: 1.5rem;
   color: var(--accent-2);
+}
+
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(247, 247, 247, 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(31, 42, 68, 0.08);
+}
+
+.bottom-nav .nav-btn {
+  background: #eef6ff;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.bottom-nav .nav-btn.active {
+  background: var(--accent);
+  color: #0d2d00;
 }

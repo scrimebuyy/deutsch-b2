@@ -56,6 +56,21 @@ const shortVideos = [
   }
 ];
 
+const miniLessonVideos = [
+  {
+    title: 'Урок 1: 5 полезных фраз',
+    source: 'https://www.w3schools.com/html/mov_bbb.mp4'
+  },
+  {
+    title: 'Урок 2: как спрашивать время',
+    source: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+  },
+  {
+    title: 'Урок 3: произношение и паузы',
+    source: 'https://www.w3schools.com/html/movie.mp4'
+  }
+];
+
 const quizQuestions = [
   {
     prompt: 'Выберите правильный вариант: „Wenn ich mehr Zeit hätte, ___ ich öfter Deutsch lernen.“',
@@ -87,7 +102,9 @@ const resetProgressButton = document.getElementById('resetProgress');
 const flashWord = document.getElementById('flashWord');
 const flashMeaning = document.getElementById('flashMeaning');
 const showTranslationButton = document.getElementById('showTranslation');
+const playFlashWordButton = document.getElementById('playFlashWord');
 const nextWordButton = document.getElementById('nextWord');
+const flashCard = document.getElementById('flashCard');
 const quizPrompt = document.getElementById('quizPrompt');
 const quizOptions = document.getElementById('quizOptions');
 const quizFeedback = document.getElementById('quizFeedback');
@@ -97,6 +114,13 @@ const saveNoteButton = document.getElementById('saveNote');
 const noteStatus = document.getElementById('noteStatus');
 const voiceWordList = document.getElementById('voiceWordList');
 const videoList = document.getElementById('videoList');
+const miniLessonList = document.getElementById('miniLessonList');
+const navButtons = [...document.querySelectorAll('.nav-btn')];
+const screens = {
+  course: document.getElementById('courseScreen'),
+  dictionary: document.getElementById('dictionaryScreen'),
+  profile: document.getElementById('profileScreen')
+};
 
 const storageKey = 'deutsch-a1-b2-progress';
 const noteStorageKey = 'deutsch-a1-b2-note';
@@ -104,6 +128,16 @@ let currentWordIndex = 0;
 let currentQuestionIndex = 0;
 let currentLessonIndex = 0;
 let progress = JSON.parse(localStorage.getItem(storageKey) || '{}');
+
+function setActiveScreen(name) {
+  Object.entries(screens).forEach(([key, screen]) => {
+    screen.classList.toggle('active', key === name);
+  });
+
+  navButtons.forEach((button) => {
+    button.classList.toggle('active', button.dataset.screen === name);
+  });
+}
 
 function saveProgress() {
   localStorage.setItem(storageKey, JSON.stringify(progress));
@@ -184,14 +218,25 @@ function renderVoiceWords() {
     const phrase = document.createElement('p');
     phrase.textContent = item.phrase;
 
-    const button = document.createElement('button');
-    button.className = 'secondary';
-    button.textContent = 'Прослушать';
-    button.addEventListener('click', () => playWordPronunciation(item.word));
+    const actions = document.createElement('div');
+    actions.className = 'voice-actions';
+
+    const readButton = document.createElement('button');
+    readButton.className = 'secondary';
+    readButton.textContent = 'Читать';
+    readButton.addEventListener('click', () => playWordPronunciation(`${item.word}. ${item.phrase}`));
+
+    const listenButton = document.createElement('button');
+    listenButton.className = 'secondary';
+    listenButton.textContent = 'Прослушать';
+    listenButton.addEventListener('click', () => playWordPronunciation(item.word));
+
+    actions.appendChild(readButton);
+    actions.appendChild(listenButton);
 
     card.appendChild(title);
     card.appendChild(phrase);
-    card.appendChild(button);
+    card.appendChild(actions);
     voiceWordList.appendChild(card);
   });
 }
@@ -218,14 +263,62 @@ function renderVideos() {
   });
 }
 
+function renderMiniLessons() {
+  miniLessonList.innerHTML = '';
+
+  miniLessonVideos.forEach((video) => {
+    const card = document.createElement('article');
+    card.className = 'mini-lesson-card';
+
+    const title = document.createElement('h3');
+    title.textContent = video.title;
+
+    const player = document.createElement('video');
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.src = video.source;
+
+    card.appendChild(title);
+    card.appendChild(player);
+    miniLessonList.appendChild(card);
+  });
+}
+
 showTranslationButton.addEventListener('click', () => {
   flashMeaning.textContent = vocabulary[currentWordIndex].meaning;
+});
+
+playFlashWordButton.addEventListener('click', () => {
+  const current = vocabulary[currentWordIndex];
+  playWordPronunciation(`${current.word}. ${current.meaning}`);
 });
 
 nextWordButton.addEventListener('click', () => {
   currentWordIndex = (currentWordIndex + 1) % vocabulary.length;
   renderFlashCard();
 });
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+flashCard.addEventListener('touchstart', (event) => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+flashCard.addEventListener('touchend', (event) => {
+  touchEndX = event.changedTouches[0].screenX;
+  const delta = touchEndX - touchStartX;
+
+  if (Math.abs(delta) > 40) {
+    if (delta < 0) {
+      currentWordIndex = (currentWordIndex + 1) % vocabulary.length;
+    } else {
+      currentWordIndex = (currentWordIndex - 1 + vocabulary.length) % vocabulary.length;
+    }
+    renderFlashCard();
+  }
+}, { passive: true });
 
 function renderQuiz() {
   const question = quizQuestions[currentQuestionIndex];
@@ -276,10 +369,17 @@ saveNoteButton.addEventListener('click', () => {
 
 studyNote.value = localStorage.getItem(noteStorageKey) || '';
 
+navButtons.forEach((button) => {
+  button.addEventListener('click', () => setActiveScreen(button.dataset.screen));
+});
+
 renderLessons();
 renderFlashCard();
 renderVoiceWords();
 renderVideos();
+renderMiniLessons();
+renderQuiz();
+setActiveScreen('course');
 renderQuiz();
 
 if ('serviceWorker' in navigator) {

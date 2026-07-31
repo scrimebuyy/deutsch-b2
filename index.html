@@ -18,71 +18,119 @@
   </head>
   <body>
     <div class="phone-shell">
-      <header class="hero">
-        <p class="eyebrow">Deutsch A1 → B2</p>
-        <h1>Учись немецкому на iPhone</h1>
-        <p class="subtitle">
-          Приложение-старт для постепенного продвижения по уровням: A1, A2, B1 и B2.
-        </p>
+      <section id="courseScreen" class="screen active">
+        <header class="hero">
+          <p class="eyebrow">Deutsch A1 → B2</p>
+          <h1>Учись немецкому на iPhone</h1>
+          <p class="subtitle">
+            Приложение-старт для постепенного продвижения по уровням: A1, A2, B1 и B2.
+          </p>
 
-        <div class="info-card">
-          <strong>Как открыть</strong>
-          <p>Через Safari на iPhone можно открыть по адресу: https://scrimebuyy.github.io/deutsch-b2/</p>
-          <p>Также можно использовать «Поделиться» → «На экран «Домой»».</p>
+          <div class="duo-banner">
+            <div>
+              <span class="duo-badge">XP 30</span>
+              <strong>Твой игровой путь</strong>
+            </div>
+            <span class="duo-streak">🔥 4 день</span>
+          </div>
+
+          <div class="top-stats">
+            <div class="lives-box">
+              <span>❤️ ❤️ ❤️</span>
+              <small>3 жизни</small>
+            </div>
+            <div class="ring-box">
+              <div class="ring-score">75%</div>
+              <small>Прогресс</small>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <strong>Как открыть</strong>
+            <p>Через Safari на iPhone можно открыть по адресу: https://scrimebuyy.github.io/deutsch-b2/</p>
+            <p>Также можно использовать «Поделиться» → «На экран «Домой»».</p>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-head">
+              <span>Прогресс по курсу</span>
+              <strong id="progressText">0 / 4</strong>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="level-map">
+            <div class="level-tile done">A1</div>
+            <div class="level-tile done">A2</div>
+            <div class="level-tile current">B1</div>
+            <div class="level-tile">B2</div>
+          </div>
+        </header>
+
+        <main class="stack">
+          <section class="panel">
+            <div class="section-title-row">
+              <h2>План по уровням</h2>
+              <button id="resetProgress" class="ghost-btn">Сброс</button>
+            </div>
+            <div id="lessonList" class="lesson-list"></div>
+            <div id="lessonDetail" class="lesson-detail"></div>
+          </section>
+        </main>
+      </section>
+
+      <section id="dictionaryScreen" class="screen">
+        <div class="screen-header">
+          <p class="eyebrow">Словарь</p>
+          <h2>Слова, озвучка и видео</h2>
         </div>
 
-        <div class="progress-card">
-          <div class="progress-head">
-            <span>Прогресс по курсу</span>
-            <strong id="progressText">0 / 4</strong>
-          </div>
-          <div class="progress-bar">
-            <div id="progressFill"></div>
-          </div>
-        </div>
-      </header>
-
-      <main class="stack">
-        <section class="panel">
-          <div class="section-title-row">
-            <h2>План по уровням</h2>
-            <button id="resetProgress" class="ghost-btn">Сброс</button>
-          </div>
-          <div id="lessonList" class="lesson-list"></div>
-          <div id="lessonDetail" class="lesson-detail"></div>
-        </section>
-
-        <section class="panel">
-          <h2>Дневник занятий</h2>
-          <textarea id="studyNote" class="study-note" placeholder="Напишите, что сегодня выучили на немецком..."></textarea>
-          <button id="saveNote">Сохранить запись</button>
-          <p id="noteStatus" class="note-status"></p>
-        </section>
-
-        <section class="panel">
+        <div class="panel">
           <h2>Словарная карточка</h2>
-          <div class="flash-card">
+          <div class="flash-card" id="flashCard">
             <span class="flash-label">Слово</span>
             <h3 id="flashWord">Arbeitsmarkt</h3>
             <p id="flashMeaning">Нажмите «Показать перевод».</p>
           </div>
           <div class="flash-actions">
             <button id="showTranslation">Показать перевод</button>
+            <button id="playFlashWord" class="secondary">Озвучить</button>
             <button id="nextWord" class="secondary">Следующее слово</button>
           </div>
-        </section>
+        </div>
 
-        <section class="panel">
+        <div class="panel">
           <h2>Голосовые слова</h2>
           <div id="voiceWordList" class="voice-list"></div>
-        </section>
+        </div>
 
-        <section class="panel">
+        <div class="panel">
           <h2>Короткие видео</h2>
           <div id="videoList" class="video-list"></div>
-        </section>
+        </div>
+      </section>
 
-        <section class="panel">
+      <section id="profileScreen" class="screen">
+        <div class="screen-header">
+          <p class="eyebrow">Профиль</p>
+          <h2>Дневник и мини-уроки</h2>
+        </div>
+
+        <div class="panel">
+          <h2>Дневник занятий</h2>
+          <textarea id="studyNote" class="study-note" placeholder="Напишите, что сегодня выучили на немецком..."></textarea>
+          <button id="saveNote">Сохранить запись</button>
+          <p id="noteStatus" class="note-status"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Маленькие видео-уроки</h2>
+          <div id="miniLessonList" class="mini-lesson-list"></div>
+        </div>
+
+        <div class="panel">
           <h2>Мини-quiz</h2>
           <div class="quiz-card">
             <p id="quizPrompt" class="quiz-prompt"></p>
@@ -90,9 +138,15 @@
             <p id="quizFeedback" class="quiz-feedback"></p>
             <button id="nextQuestion" class="secondary">Следующий вопрос</button>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
     </div>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-btn active" data-screen="course">Курс</button>
+      <button class="nav-btn" data-screen="dictionary">Словарь</button>
+      <button class="nav-btn" data-screen="profile">Профиль</button>
+    </nav>
 
     <script src="app.js"></script>
   </body>
