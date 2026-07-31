@@ -79,15 +79,15 @@ const voiceWords = [
 
 const shortVideos = [
   {
-    title: 'A1: приветствия и основы',
-    source: 'https://www.w3schools.com/html/mov_bbb.mp4'
-  },
-  {
-    title: 'A1: слова о семье и доме',
+    title: 'A1: как поздороваться по-немецки',
     source: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
   },
   {
-    title: 'A1: произношение и короткие фразы',
+    title: 'A1: слова о семье',
+    source: 'https://www.w3schools.com/html/mov_bbb.mp4'
+  },
+  {
+    title: 'A1: фразы про школу и дом',
     source: 'https://www.w3schools.com/html/movie.mp4'
   }
 ];
@@ -95,14 +95,14 @@ const shortVideos = [
 const miniLessonVideos = [
   {
     title: 'Урок 1: приветствие и имя',
-    source: 'https://www.w3schools.com/html/mov_bbb.mp4'
-  },
-  {
-    title: 'Урок 2: как спросить время',
     source: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
   },
   {
-    title: 'Урок 3: слова для дома и школы',
+    title: 'Урок 2: как спросить время',
+    source: 'https://www.w3schools.com/html/mov_bbb.mp4'
+  },
+  {
+    title: 'Урок 3: семья, дом и школа',
     source: 'https://www.w3schools.com/html/movie.mp4'
   }
 ];
