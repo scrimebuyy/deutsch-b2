@@ -134,6 +134,8 @@ const lessonList = document.getElementById('lessonList');
 const lessonDetail = document.getElementById('lessonDetail');
 const progressText = document.getElementById('progressText');
 const progressFill = document.getElementById('progressFill');
+const levelPathBadge = document.getElementById('levelPathBadge');
+const levelTiles = [...document.querySelectorAll('.level-tile')];
 const resetProgressButton = document.getElementById('resetProgress');
 const flashWord = document.getElementById('flashWord');
 const flashMeaning = document.getElementById('flashMeaning');
@@ -180,6 +182,21 @@ function saveProgress() {
   localStorage.setItem(storageKey, JSON.stringify(progress));
 }
 
+function renderLevelPath() {
+  const completed = Object.values(progress).filter(Boolean).length;
+  const nextLevelMap = ['A1', 'A2', 'B1', 'B2'];
+  const nextLevel = nextLevelMap[Math.min(completed, nextLevelMap.length - 1)];
+  levelPathBadge.textContent = completed === 0
+    ? 'A1 → A2'
+    : `${nextLevelMap[Math.max(0, completed - 1)]} → ${nextLevel}`;
+
+  levelTiles.forEach((tile, index) => {
+    tile.classList.toggle('done', index < completed);
+    tile.classList.toggle('current', index === completed);
+    tile.classList.toggle('locked', index > completed);
+  });
+}
+
 function isLessonUnlocked(index) {
   if (index === 0) return true;
   return Boolean(progress[index - 1]);
@@ -189,6 +206,7 @@ function renderLessons() {
   const completedCount = Object.values(progress).filter(Boolean).length;
   progressText.textContent = `${completedCount} / ${lessons.length}`;
   progressFill.style.width = `${(completedCount / lessons.length) * 100}%`;
+  renderLevelPath();
 
   lessonList.innerHTML = '';
 

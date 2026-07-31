@@ -271,6 +271,11 @@ h1 {
   color: #0d2d00;
 }
 
+.level-tile.locked {
+  opacity: 0.55;
+  filter: grayscale(0.15);
+}
+
 .duo-banner {
   display: flex;
   justify-content: space-between;
@@ -302,6 +307,11 @@ h1 {
 .duo-streak {
   background: #fff1b2;
   color: #6b4f00;
+}
+
+#levelPathBadge {
+  min-width: 90px;
+  text-align: center;
 }
 
 .info-card p {
