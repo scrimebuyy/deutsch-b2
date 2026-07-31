@@ -323,6 +323,19 @@ h1 {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
+.flash-emoji,
+.word-illustration {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: linear-gradient(180deg, #f5fdff, #dff8ff);
+  margin-bottom: 12px;
+  box-shadow: 0 8px 18px rgba(28, 176, 246, 0.14);
+}
+
 .flash-label {
   color: var(--accent-2);
   text-transform: uppercase;
@@ -337,6 +350,13 @@ h1 {
   padding: 12px;
   border: 1px solid rgba(31, 42, 68, 0.08);
   box-shadow: 0 6px 18px rgba(31, 42, 68, 0.06);
+}
+
+.word-illustration {
+  width: 56px;
+  height: 56px;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
 }
 
 .voice-card p {

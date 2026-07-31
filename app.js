@@ -26,12 +26,12 @@ const lessons = [
 ];
 
 const vocabulary = [
-  { word: 'Arbeitsmarkt', meaning: 'рынок труда' },
-  { word: 'Qualifikation', meaning: 'квалификация' },
-  { word: 'nachhaltig', meaning: 'устойчивый' },
-  { word: 'Prävention', meaning: 'профилактика' },
-  { word: 'Sehenswürdigkeit', meaning: 'достопримечательность' },
-  { word: 'Argumentation', meaning: 'аргументация' }
+  { word: 'Arbeitsmarkt', meaning: 'рынок труда', emoji: '🏢' },
+  { word: 'Qualifikation', meaning: 'квалификация', emoji: '🧠' },
+  { word: 'nachhaltig', meaning: 'устойчивый', emoji: '🌱' },
+  { word: 'Prävention', meaning: 'профилактика', emoji: '🩺' },
+  { word: 'Sehenswürdigkeit', meaning: 'достопримечательность', emoji: '🗼' },
+  { word: 'Argumentation', meaning: 'аргументация', emoji: '💬' }
 ];
 
 const voiceWords = [
@@ -101,6 +101,7 @@ const progressFill = document.getElementById('progressFill');
 const resetProgressButton = document.getElementById('resetProgress');
 const flashWord = document.getElementById('flashWord');
 const flashMeaning = document.getElementById('flashMeaning');
+const flashEmoji = document.getElementById('flashEmoji');
 const showTranslationButton = document.getElementById('showTranslation');
 const playFlashWordButton = document.getElementById('playFlashWord');
 const nextWordButton = document.getElementById('nextWord');
@@ -190,6 +191,7 @@ function renderFlashCard() {
   const word = vocabulary[currentWordIndex];
   flashWord.textContent = word.word;
   flashMeaning.textContent = 'Нажмите «Показать перевод».';
+  flashEmoji.textContent = word.emoji;
 }
 
 function playWordPronunciation(text) {
@@ -211,6 +213,10 @@ function renderVoiceWords() {
   voiceWords.forEach((item) => {
     const card = document.createElement('div');
     card.className = 'voice-card';
+
+    const image = document.createElement('div');
+    image.className = 'word-illustration';
+    image.textContent = vocabulary.find((word) => word.word === item.word)?.emoji || '📚';
 
     const title = document.createElement('strong');
     title.textContent = item.word;
@@ -234,6 +240,7 @@ function renderVoiceWords() {
     actions.appendChild(readButton);
     actions.appendChild(listenButton);
 
+    card.appendChild(image);
     card.appendChild(title);
     card.appendChild(phrase);
     card.appendChild(actions);
