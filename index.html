@@ -9,6 +9,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Deutsch A1→B2" />
     <meta name="format-detection" content="telephone=no" />
+    <meta property="og:title" content="Deutsch A1 → B2" />
+    <meta property="og:description" content="Игровой мобильный курс немецкого языка для iPhone." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://scrimebuyy.github.io/deutsch-b2/icon-512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Deutsch A1 → B2</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -150,5 +155,12 @@
     </nav>
 
     <script src="app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>
