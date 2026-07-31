@@ -26,12 +26,48 @@ const lessons = [
 ];
 
 const vocabulary = [
-  { word: 'Arbeitsmarkt', meaning: 'рынок труда', emoji: '🏢' },
-  { word: 'Qualifikation', meaning: 'квалификация', emoji: '🧠' },
-  { word: 'nachhaltig', meaning: 'устойчивый', emoji: '🌱' },
-  { word: 'Prävention', meaning: 'профилактика', emoji: '🩺' },
-  { word: 'Sehenswürdigkeit', meaning: 'достопримечательность', emoji: '🗼' },
-  { word: 'Argumentation', meaning: 'аргументация', emoji: '💬' }
+  {
+    word: 'Arbeitsmarkt',
+    meaning: 'рынок труда',
+    emoji: '🏢',
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80',
+    description: 'работа, офис, поиск вакансий'
+  },
+  {
+    word: 'Qualifikation',
+    meaning: 'квалификация',
+    emoji: '🧠',
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80',
+    description: 'образование и профессиональные навыки'
+  },
+  {
+    word: 'nachhaltig',
+    meaning: 'устойчивый',
+    emoji: '🌱',
+    image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80',
+    description: 'экология и долгосрочная забота'
+  },
+  {
+    word: 'Prävention',
+    meaning: 'профилактика',
+    emoji: '🩺',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80',
+    description: 'забота о здоровье и предупреждение'
+  },
+  {
+    word: 'Sehenswürdigkeit',
+    meaning: 'достопримечательность',
+    emoji: '🗼',
+    image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80',
+    description: 'памятные места и путешествия'
+  },
+  {
+    word: 'Argumentation',
+    meaning: 'аргументация',
+    emoji: '💬',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
+    description: 'суждения, мнения и обсуждение'
+  }
 ];
 
 const voiceWords = [
@@ -101,7 +137,7 @@ const progressFill = document.getElementById('progressFill');
 const resetProgressButton = document.getElementById('resetProgress');
 const flashWord = document.getElementById('flashWord');
 const flashMeaning = document.getElementById('flashMeaning');
-const flashEmoji = document.getElementById('flashEmoji');
+const flashImage = document.getElementById('flashImage');
 const showTranslationButton = document.getElementById('showTranslation');
 const playFlashWordButton = document.getElementById('playFlashWord');
 const nextWordButton = document.getElementById('nextWord');
@@ -191,7 +227,8 @@ function renderFlashCard() {
   const word = vocabulary[currentWordIndex];
   flashWord.textContent = word.word;
   flashMeaning.textContent = 'Нажмите «Показать перевод».';
-  flashEmoji.textContent = word.emoji;
+  flashImage.src = word.image;
+  flashImage.alt = `Иллюстрация к слову ${word.word}`;
 }
 
 function playWordPronunciation(text) {
@@ -214,9 +251,15 @@ function renderVoiceWords() {
     const card = document.createElement('div');
     card.className = 'voice-card';
 
-    const image = document.createElement('div');
-    image.className = 'word-illustration';
-    image.textContent = vocabulary.find((word) => word.word === item.word)?.emoji || '📚';
+    const imageWrap = document.createElement('div');
+    imageWrap.className = 'word-illustration';
+
+    const image = document.createElement('img');
+    image.loading = 'lazy';
+    image.alt = `Иллюстрация к слову ${item.word}`;
+    image.src = vocabulary.find((word) => word.word === item.word)?.image || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80';
+
+    imageWrap.appendChild(image);
 
     const title = document.createElement('strong');
     title.textContent = item.word;
@@ -240,7 +283,7 @@ function renderVoiceWords() {
     actions.appendChild(readButton);
     actions.appendChild(listenButton);
 
-    card.appendChild(image);
+    card.appendChild(imageWrap);
     card.appendChild(title);
     card.appendChild(phrase);
     card.appendChild(actions);

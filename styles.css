@@ -323,17 +323,28 @@ h1 {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
-.flash-emoji,
-.word-illustration {
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  background: linear-gradient(180deg, #f5fdff, #dff8ff);
+.flash-image {
+  width: 100%;
+  max-width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 16px;
   margin-bottom: 12px;
-  box-shadow: 0 8px 18px rgba(28, 176, 246, 0.14);
+  box-shadow: 0 10px 22px rgba(31, 42, 68, 0.1);
+}
+
+.word-illustration {
+  width: 100%;
+  max-width: 220px;
+  margin-bottom: 10px;
+}
+
+.word-illustration img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
 }
 
 .flash-label {
