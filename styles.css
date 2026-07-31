@@ -19,7 +19,9 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(180deg, #e8f8ff 0%, #f7f7f7 32%, #f4f7ff 100%);
+  background:
+    radial-gradient(circle at top, rgba(28, 176, 246, 0.16), transparent 32%),
+    linear-gradient(180deg, #e8f8ff 0%, #f7f7f7 30%, #f4f7ff 100%);
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
 }
@@ -73,6 +75,7 @@ p {
 h1 {
   font-size: 2rem;
   margin-bottom: 0.6rem;
+  line-height: 1.08;
 }
 
 .subtitle {
@@ -81,11 +84,11 @@ h1 {
 }
 
 .panel {
-  background: var(--panel);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
   border: 1px solid rgba(31, 42, 68, 0.07);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 16px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 12px 28px rgba(31, 42, 68, 0.1);
 }
 
 .section-title-row {
@@ -127,8 +130,8 @@ h1 {
 .study-note {
   width: 100%;
   min-height: 120px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #0b1930;
+  border: 1px solid rgba(28, 176, 246, 0.2);
+  background: #f1f8ff;
   color: var(--text);
   border-radius: 14px;
   padding: 12px;
@@ -146,6 +149,12 @@ h1 {
   padding: 12px;
   border: 2px solid transparent;
   box-shadow: 0 6px 18px rgba(31, 42, 68, 0.07);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lesson-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(31, 42, 68, 0.11);
 }
 
 .lesson-item.completed {
@@ -176,7 +185,12 @@ h1 {
   background: linear-gradient(180deg, #ffffff, #f4f7ff);
   padding: 14px;
   border-radius: 20px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 10px 24px rgba(31, 42, 68, 0.08);
+}
+
+.duo-banner {
+  background: linear-gradient(135deg, #f5ffdd 0%, #dff8c6 100%);
+  border: 1px solid rgba(88, 204, 2, 0.18);
 }
 
 .top-stats {
@@ -246,6 +260,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  transform: translateY(0);
 }
 
 .duo-banner strong {
@@ -305,6 +320,7 @@ h1 {
   background: linear-gradient(180deg, #ffffff, #dff8ff);
   min-height: 160px;
   border: 2px solid rgba(28, 176, 246, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .flash-label {
@@ -320,6 +336,7 @@ h1 {
   border-radius: 16px;
   padding: 12px;
   border: 1px solid rgba(31, 42, 68, 0.08);
+  box-shadow: 0 6px 18px rgba(31, 42, 68, 0.06);
 }
 
 .voice-card p {
@@ -343,6 +360,12 @@ button {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 6px 14px rgba(88, 204, 2, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
 }
 
 button.secondary,
@@ -351,6 +374,17 @@ button.secondary,
   color: var(--text);
   border: 1px solid rgba(28, 176, 246, 0.15);
   box-shadow: none;
+}
+
+.quiz-card {
+  background: linear-gradient(180deg, #f8fbff, #eef6ff);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.quiz-options button {
+  width: 100%;
+  text-align: left;
 }
 
 .quiz-options button.correct {
@@ -375,7 +409,7 @@ button.secondary,
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(247, 247, 247, 0.94);
+  background: rgba(247, 247, 247, 0.95);
   backdrop-filter: blur(12px);
   border-top: 1px solid rgba(31, 42, 68, 0.08);
 }
@@ -384,9 +418,23 @@ button.secondary,
   background: #eef6ff;
   color: var(--text);
   box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.bottom-nav .nav-btn span:first-child {
+  font-size: 1.1rem;
 }
 
 .bottom-nav .nav-btn.active {
-  background: var(--accent);
+  background: linear-gradient(180deg, #7bde3b, #58cc02);
   color: #0d2d00;
+  box-shadow: 0 6px 14px rgba(88, 204, 2, 0.28);
 }
